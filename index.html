@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portfolio of Nivetha J — Software Developer skilled in Python, React, PL/SQL and Playwright automation." />
+<link rel="icon" href="data:," />
+<title>Nivetha J — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f3f6fc;
+    --surface:#ffffff;
+    --surface-2:#eaf0fa;
+    --ink:#0b1b33;
+    --muted:#4e6079;
+    --line:#d9e4f2;
+    --navy:#0a1f44;
+    --navy-2:#0d2b5c;
+    --navy-3:#123a7d;
+    --accent:#1d6fe0;
+    --accent-ink:#1559b8;
+    --cyan:#0e9fc4;
+    --amber:#e0a52e;
+    --chip:#eef3fc;
+    --shadow:0 18px 44px rgba(10,31,68,.10);
+    --shadow-sm:0 8px 24px rgba(10,31,68,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#061222;
+      --surface:#0b1d3a;
+      --surface-2:#0e2547;
+      --ink:#eaf1fc;
+      --muted:#a9bcd8;
+      --line:#1d3559;
+      --accent:#5ea2f2;
+      --accent-ink:#8fbcff;
+      --chip:#10294e;
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+      --shadow-sm:0 8px 24px rgba(0,0,0,.32);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:var(--accent-ink)}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,24,52,.94);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .nav-inner{max-width:1120px;margin:0 auto;padding:0 22px;min-height:64px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-right:auto;padding:8px 0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(140deg,#1d6fe0,#0e9fc4);color:#fff;
+    font-family:"Sora",sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .brand-name{font-family:"Sora",sans-serif;font-weight:700;font-size:16.5px;line-height:1.1}
+  .brand-role{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:11.5px;color:#9db8dd;letter-spacing:.04em}
+  nav.links{display:flex;gap:4px}
+  nav.links a{
+    color:#c9d9f2;text-decoration:none;font-size:14.5px;font-weight:600;
+    padding:10px 13px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center;
+    transition:background .18s,color .18s;
+  }
+  nav.links a:hover{background:rgba(255,255,255,.09);color:#fff}
+  nav.links a.active{background:rgba(94,162,242,.22);color:#fff}
+  .nav-cta{
+    background:#fff;color:var(--navy)!important;font-weight:700;
+  }
+  .nav-cta:hover{background:#dbe9fd!important;color:var(--navy)!important}
+  nav.links a.nav-cta.active{background:#fff;color:var(--navy)}
+  .burger{
+    display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    color:#fff;width:44px;height:44px;border-radius:11px;cursor:pointer;place-items:center;flex:none;
+  }
+  .burger svg{width:22px;height:22px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#eef4ff;
+    background:
+      radial-gradient(900px 480px at 88% -10%,rgba(14,159,196,.30),transparent 60%),
+      radial-gradient(760px 520px at -12% 110%,rgba(29,111,224,.34),transparent 62%),
+      linear-gradient(155deg,#081832 0%,#0a2150 55%,#0d2f6e 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 78%);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 78%);
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center;padding:76px 22px 84px}
+  .hero-id{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+  .avatar{
+    width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;
+    background:linear-gradient(145deg,#1d6fe0,#0a3d8f);color:#fff;
+    font-family:"Sora",sans-serif;font-weight:800;font-size:30px;letter-spacing:.02em;
+    box-shadow:0 0 0 3px rgba(255,255,255,.16),0 0 0 9px rgba(94,162,242,.14),0 16px 34px rgba(0,0,0,.35);
+  }
+  .avatar::after{
+    content:"";position:absolute;right:2px;bottom:5px;width:16px;height:16px;border-radius:50%;
+    background:#2fbf71;border:3px solid #0a2150;
+  }
+  .avail{font-size:14px;color:#b9cfef;line-height:1.5}
+  .avail strong{color:#fff;display:block;font-size:15px}
+  .hero h1{font-size:clamp(44px,7vw,72px);font-weight:800;color:#fff}
+  .hero h1 .dot{color:var(--cyan)}
+  .hero .title{
+    font-family:"Sora",sans-serif;font-size:clamp(20px,3vw,27px);font-weight:600;color:#8fbcff;margin-top:10px;
+  }
+  .hero .tagline{margin-top:18px;font-size:17.5px;color:#c9d9f2;max-width:34em}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;font-size:14.5px;color:#b9cfef}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{width:16px;height:16px;color:#7fb3f5;flex:none}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 22px;
+    border-radius:13px;font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;
+    border:1px solid transparent;transition:transform .16s,background .16s,border-color .16s;
+    font-family:inherit;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,#2b7de9,#0e9fc4);color:#fff;box-shadow:0 12px 28px rgba(14,120,210,.40)}
+  .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.13)}
+
+  .code-card{
+    background:rgba(5,17,38,.78);border:1px solid rgba(143,188,255,.28);border-radius:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,.42);overflow:hidden;transform:rotate(1.2deg);
+  }
+  .code-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid rgba(143,188,255,.16)}
+  .code-head i{width:11px;height:11px;border-radius:50%;display:block}
+  .code-head .r{background:#f26d6d}.code-head .y{background:#e8b84b}.code-head .g{background:#2fbf71}
+  .code-head span{margin-left:8px;font-size:12.5px;color:#8fa9cf}
+  .code-card pre{
+    margin:0;padding:20px 22px 24px;font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:13.5px;line-height:1.85;color:#c9d9f2;overflow-x:auto;
+  }
+  .code-card .k{color:#7fb3f5}.code-card .s{color:#8fe3c0}.code-card .c{color:#6d86ab}.code-card .f{color:#ffd479}
+
+  /* ---------- Sections ---------- */
+  section{padding:78px 0}
+  section.tint{background:var(--surface)}
+  .sec-head{margin-bottom:38px;max-width:44em}
+  .sec-label{
+    display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);
+    margin-bottom:12px;
+  }
+  .sec-label::before{content:"";width:26px;height:2px;background:var(--cyan);border-radius:2px}
+  .sec-head h2{font-size:clamp(28px,4vw,38px);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:10px}
+
+  .reveal.in{animation:riseIn .65s ease both}
+  @keyframes riseIn{from{opacity:.15;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
+  .about-text p{color:var(--muted);font-size:17px}
+  .about-text p + p{margin-top:16px}
+  .about-text strong{color:var(--ink)}
+  .fact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px;box-shadow:var(--shadow-sm)}
+  section.tint .fact-card{background:var(--bg)}
+  .fact{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .fact:last-child{border-bottom:none}
+  .fact svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:3px}
+  .fact small{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .fact b{font-size:15.5px;line-height:1.45;display:block;margin-top:2px}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .skill-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .skill-card h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:11px;margin-bottom:16px}
+  .skill-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--navy-2);color:#8fbcff;flex:none}
+  .skill-ic svg{width:19px;height:19px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chips li{
+    background:var(--chip);border:1px solid var(--line);color:var(--ink);
+    font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;
+  }
+
+  /* Experience */
+  .timeline{position:relative;margin-left:10px;padding-left:36px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--cyan),var(--line));border-radius:2px}
+  .job{position:relative;padding-bottom:38px}
+  .job:last-child{padding-bottom:4px}
+  .job::before{
+    content:"";position:absolute;left:-36px;top:7px;width:16px;height:16px;border-radius:50%;
+    background:var(--surface);border:4px solid var(--accent);box-shadow:0 0 0 4px var(--bg);
+  }
+  .job.current::before{border-color:var(--cyan);background:var(--cyan)}
+  .job-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm)}
+  .job-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+  .job h3{font-size:19px;font-weight:700}
+  .job .org{color:var(--accent-ink);font-weight:700}
+  .job .when{
+    margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+    background:var(--chip);border:1px solid var(--line);padding:5px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .job .where{color:var(--muted);font-size:14.5px;margin-top:4px;display:flex;align-items:center;gap:6px}
+  .job .where svg{width:14px;height:14px;flex:none}
+  .job ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+  .job li{margin:5px 0}
+  .job li::marker{color:var(--cyan)}
+  .badge-now{
+    font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    background:#e2f6ec;color:#127a43;padding:4px 10px;border-radius:999px;vertical-align:2px;
+  }
+  @media (prefers-color-scheme: dark){.badge-now{background:#0d3524;color:#5fd598}}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+    transition:transform .2s,border-color .2s;
+  }
+  .project:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .project-art{height:150px;position:relative;display:grid;place-items:center;overflow:hidden}
+  .art-sales{background:linear-gradient(140deg,#0a2150,#1250b8)}
+  .art-attend{background:linear-gradient(140deg,#0a2a4a,#0e7d9c)}
+  .art-expense{background:linear-gradient(140deg,#12275c,#1d6fe0)}
+  .project-art::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:20px 20px;
+  }
+  .project-art svg{width:76px;height:76px;color:rgba(255,255,255,.92);position:relative}
+  .project-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .project h3{font-size:18.5px;font-weight:700}
+  .project p{color:var(--muted);font-size:15px;margin-top:9px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:18px 0 0;padding:0}
+  .tags li{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;color:var(--accent-ink);background:var(--chip);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .project-link{
+    margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;
+    text-decoration:none;min-height:44px;padding:8px 0;
+  }
+  .project-link svg{width:17px;height:17px;transition:transform .16s}
+  .project-link:hover svg{transform:translate(2px,-2px)}
+  .kpi-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .kpi-row span{font-size:12px;font-weight:700;color:var(--muted);border:1px dashed var(--line);padding:4px 10px;border-radius:8px}
+
+  /* Education + Certifications */
+  .edu-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:stretch}
+  .edu-card{
+    border-radius:var(--radius);padding:32px;color:#eef4ff;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#0a2150,#0d3a86);
+    box-shadow:var(--shadow);
+  }
+  .edu-card::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(120deg,transparent 40%,#000);
+            mask-image:linear-gradient(120deg,transparent 40%,#000);
+  }
+  .edu-card > *{position:relative}
+  .edu-card .cap{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.12);display:grid;place-items:center;margin-bottom:20px}
+  .edu-card .cap svg{width:27px;height:27px;color:#8fbcff}
+  .edu-card h3{font-size:23px;font-weight:800;color:#fff}
+  .edu-card .school{color:#b9cfef;margin-top:8px;font-size:15.5px}
+  .edu-stats{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap}
+  .edu-stats div b{font-family:"Sora",sans-serif;font-size:27px;color:#fff;display:block;line-height:1.1}
+  .edu-stats div span{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fa9cf;font-weight:700}
+  .cert-list{display:flex;flex-direction:column;gap:22px}
+  .certs-title{font-size:21px;font-weight:800}
+  .cert{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;gap:18px;align-items:flex-start;flex:1;box-shadow:var(--shadow-sm);
+  }
+  .cert-ic{width:50px;height:50px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+  .cert-ic svg{width:25px;height:25px;color:var(--amber)}
+  .cert h3{font-size:17px;font-weight:700;line-height:1.35}
+  .cert p{color:var(--muted);font-size:14.5px;margin-top:5px}
+  .cert .yr{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:13px;color:var(--accent-ink);background:var(--chip);border:1px solid var(--line);padding:4px 11px;border-radius:999px;flex:none}
+
+  /* Contact */
+  .contact-panel{
+    border-radius:26px;padding:52px 44px;color:#eef4ff;position:relative;overflow:hidden;text-align:center;
+    background:
+      radial-gradient(700px 340px at 50% -20%,rgba(14,159,196,.35),transparent 62%),
+      linear-gradient(155deg,#081832,#0d2f6e);
+    box-shadow:var(--shadow);
+  }
+  .contact-panel h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;color:#fff}
+  .contact-panel > p{color:#b9cfef;max-width:36em;margin:14px auto 0}
+  .contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;text-align:left}
+  .contact-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(143,188,255,.28);border-radius:16px;
+    padding:20px;text-decoration:none;color:#fff;display:block;transition:background .18s,transform .18s;min-height:44px;
+  }
+  .contact-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+  .contact-card svg{width:23px;height:23px;color:#8fbcff}
+  .contact-card small{display:block;margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8fa9cf}
+  .contact-card b{display:block;margin-top:4px;font-size:15px;word-break:break-all;line-height:1.45}
+  .copy-row{margin-top:26px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+  .copy-btn{
+    background:#fff;color:var(--navy);border:none;border-radius:12px;min-height:48px;padding:12px 22px;
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;
+    transition:transform .16s,background .16s;
+  }
+  .copy-btn:hover{transform:translateY(-2px);background:#dbe9fd}
+  .copy-btn svg{width:17px;height:17px}
+  #copyMsg{font-size:14px;color:#8fe3c0;font-weight:600;min-height:1.4em}
+
+  footer{padding:34px 0 44px;color:var(--muted);font-size:14px}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
+  .foot-links{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}
+  .foot-links a:hover{color:var(--accent-ink)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;padding:56px 22px 64px}
+    .code-card{transform:none;max-width:520px}
+    .projects-grid{grid-template-columns:1fr 1fr}
+    .project:first-child{grid-column:1/-1}
+    .about-grid,.edu-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:780px){
+    .burger{display:grid}
+    nav.links{
+      display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:2px;
+      background:#081832;padding:12px 16px 18px;border-bottom:1px solid rgba(255,255,255,.12);
+      box-shadow:0 24px 40px rgba(0,0,0,.35);
+    }
+    nav.links.open{display:flex}
+    nav.links a{padding:12px 14px;font-size:15.5px}
+    .nav-cta{justify-content:center;margin-top:8px}
+    section{padding:56px 0}
+    .skills-grid{grid-template-columns:1fr}
+    .contact-cards{grid-template-columns:1fr}
+    .contact-panel{padding:40px 22px}
+    .job .when{margin-left:0}
+    .timeline{margin-left:2px;padding-left:30px}
+    .job::before{left:-30px}
+  }
+  @media (max-width:560px){
+    .projects-grid{grid-template-columns:1fr}
+    .hero-id{gap:14px}
+    .avatar{width:70px;height:70px;font-size:25px}
+    .hero-actions .btn{flex:1 1 calc(50% - 6px);justify-content:center;padding:12px 14px}
+    .cert{flex-wrap:wrap}
+    .edu-card{padding:26px 22px}
+    .code-card pre{font-size:12.5px;padding:16px 18px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.in{animation:none}
+    .btn:hover,.project:hover,.skill-card:hover,.contact-card:hover,.copy-btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Nivetha J — back to top">
+      <span class="brand-mark" aria-hidden="true">NJ</span>
+      <span class="brand-name">Nivetha J<span class="brand-role">Software Developer</span></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-id">
+          <div class="avatar" aria-hidden="true">NJ</div>
+          <p class="avail"><strong>Open to new opportunities</strong>Remote · Chennai · Bengaluru</p>
+        </div>
+        <h1>Nivetha J<span class="dot">.</span></h1>
+        <p class="title">Software Developer</p>
+        <p class="tagline">I build full-stack features and data-driven applications with Python, React and PL/SQL — currently developing a healthcare Revenue Cycle Management platform at WeRRCM.</p>
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Kumbakonam, Thanjavur, Tamil Nadu
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Software Developer @ WeRRCM
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>
+            B.Tech CSE (Data Science) · CGPA 8.27
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            View Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Nivetha0404" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nivetha-j-1849a9315" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Contact
+          </a>
+        </div>
+      </div>
+
+      <div class="code-card" aria-hidden="true">
+        <div class="code-head"><i class="r"></i><i class="y"></i><i class="g"></i><span class="mono">nivetha.py</span></div>
+        <pre><span class="k">class</span> <span class="f">SoftwareDeveloper</span>:
+    name  = <span class="s">"Nivetha J"</span>
+    role  = <span class="s">"Software Developer"</span>
+    org   = <span class="s">"WeRRCM"</span>
+    stack = [<span class="s">"Python"</span>, <span class="s">"React"</span>,
+             <span class="s">"PL/SQL"</span>, <span class="s">"Playwright"</span>]
+    focus = [<span class="s">"Full-stack dev"</span>,
+             <span class="s">"Data analysis"</span>,
+             <span class="s">"Test automation"</span>]
+
+    <span class="k">def</span> <span class="f">currently</span>(self):
+        <span class="k">return</span> <span class="s">"Building healthcare
+                RCM features, one
+                module at a time."</span> <span class="c"># ✓</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">About</span>
+        <h2>Developer with a data-science core</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a <strong>Software Developer at WeRRCM</strong>, working on a healthcare <strong>Revenue Cycle Management (RCM)</strong> platform for patient and billing workflows. My day-to-day spans developing modules and features, fixing bugs, handling database tasks, and improving the application.</p>
+          <p>I'm skilled in <strong>Python, React, PL/SQL, Git and Playwright automation</strong>, with a B.Tech in Computer Science and Engineering specialised in <strong>Data Science</strong> — giving me a strong foundation in both data analysis and full-stack development.</p>
+          <p>I'm open to <strong>Remote, Chennai and Bengaluru</strong> roles where I can keep building reliable software and grow as an engineer.</p>
+        </div>
+        <div class="fact-card reveal">
+          <div class="fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <div><small>Current role</small><b>Software Developer, WeRRCM (Remote)</b></div>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><small>Based in</small><b>Kumbakonam, Thanjavur, Tamil Nadu</b></div>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+            <div><small>Open to</small><b>Remote · Chennai · Bengaluru</b></div>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            <div><small>Core stack</small><b>Python · React · PL/SQL · Playwright</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="tint">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">Skills</span>
+        <h2>What I work with</h2>
+        <p>From full-stack product development to data analysis and automated testing.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3><span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>Languages</h3>
+          <ul class="chips">
+            <li>Python</li><li>JavaScript</li><li>R</li><li>SQL</li><li>PL/SQL</li><li>HTML</li><li>CSS</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>Frameworks &amp; Libraries</h3>
+          <ul class="chips">
+            <li>React</li><li>Django</li><li>Streamlit</li><li>NumPy</li><li>Pandas</li><li>Plotly</li><li>Scikit-learn</li><li>Matplotlib</li><li>OpenCV</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span>Databases</h3>
+          <ul class="chips">
+            <li>Oracle</li><li>MySQL</li><li>Firebase</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>Tools</h3>
+          <ul class="chips">
+            <li>Git</li><li>GitHub</li><li>Playwright</li><li>Claude Code</li><li>Power BI</li><li>Tableau</li><li>Excel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">Experience</span>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="timeline">
+
+        <article class="job current reveal">
+          <div class="job-card">
+            <div class="job-top">
+              <h3>Software Developer <span class="badge-now">Current</span></h3>
+              <span class="when">Nov 2026 – Present</span>
+            </div>
+            <p class="where"><span class="org">WeRRCM</span> · Bengaluru (Remote)</p>
+            <ul>
+              <li>Building modules and features for a healthcare Revenue Cycle Management (RCM) platform covering patient and billing workflows, using Python and React.</li>
+              <li>Handling PL/SQL database tasks and application improvements.</li>
+              <li>Fixing bugs and writing Playwright automation tests.</li>
+              <li>Collaborating through Git-based version control.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-card">
+            <div class="job-top">
+              <h3>Software Developer Intern</h3>
+              <span class="when">Jul 2026 – Oct 2026</span>
+            </div>
+            <p class="where"><span class="org">WeRRCM</span> · Bengaluru (Remote)</p>
+            <ul>
+              <li>Contributed to the healthcare RCM platform as part of the development team, leading into a full-time Software Developer role.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-card">
+            <div class="job-top">
+              <h3>Python Full Stack Intern</h3>
+              <span class="when">Jun 2026 – Oct 2026</span>
+            </div>
+            <p class="where"><span class="org">PYSpiders</span> · Sholinganallur, Chennai</p>
+            <ul>
+              <li>Built full-stack web applications with Python, Django and MySQL.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-card">
+            <div class="job-top">
+              <h3>Data Analyst Intern</h3>
+              <span class="when">Jan 2026 – Mar 2026</span>
+            </div>
+            <p class="where"><span class="org">Gradtwin</span> · Chennai</p>
+            <ul>
+              <li>Analysed data with Excel, SQL and Python.</li>
+              <li>Built dashboards in Power BI and Tableau.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="tint">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">Projects</span>
+        <h2>Things I've built</h2>
+      </div>
+      <div class="projects-grid">
+
+        <article class="project reveal">
+          <div class="project-art art-sales" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/><path d="m6 11 5-4 4 2 4-5"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Sales Analytics Dashboard</h3>
+            <p>Interactive dashboard analysing <strong>5,000 sales orders</strong> with filters and KPI cards, backed by <strong>10 analytical SQL queries</strong> using window functions like <span class="mono">LAG()</span> and <span class="mono">ROW_NUMBER()</span>.</p>
+            <div class="kpi-row" aria-label="Key metrics tracked">
+              <span>Revenue</span><span>Profit margin</span><span>AOV</span><span>MoM growth</span>
+            </div>
+            <ul class="tags"><li>Python</li><li>Streamlit</li><li>Pandas</li><li>Plotly</li><li>SQL</li></ul>
+            <a class="project-link" href="https://github.com/Nivetha0404/sales-analytics-dashboard" target="_blank" rel="noopener">
+              View on GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art art-attend" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3.2"/><path d="M6.5 19c1.2-2.4 3.2-3.6 5.5-3.6s4.3 1.2 5.5 3.6"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Mobile-Based Attendance System</h3>
+            <p>Attendance marking with <strong>face recognition</strong>, validated by <strong>Wi-Fi and GPS</strong> checks so presence is verified both by identity and location.</p>
+            <ul class="tags"><li>Python</li><li>OpenCV</li><li>Firebase</li></ul>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-art art-expense" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Personal Expense Tracker</h3>
+            <p>A Streamlit app for <strong>recording and tracking personal expenses</strong>, making everyday spending easy to log and review.</p>
+            <ul class="tags"><li>Python</li><li>Streamlit</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">Education</span>
+        <h2>Academic background</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="cap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+          </div>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p class="school">Specialised in Data Science<br />Periyar Maniammai Institute of Science &amp; Technology, Thanjavur</p>
+          <div class="edu-stats">
+            <div><b>8.27</b><span>CGPA</span></div>
+            <div><b>2022–2026</b><span>Batch</span></div>
+          </div>
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="cert-list" id="certifications">
+          <h3 class="certs-title reveal">Certifications</h3>
+          <div class="cert reveal">
+            <div class="cert-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+            </div>
+            <div>
+              <h3>The Joy of Computing Using Python</h3>
+              <p>NPTEL · IIT Madras</p>
+            </div>
+            <span class="yr">2025</span>
+          </div>
+          <div class="cert reveal">
+            <div class="cert-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+            </div>
+            <div>
+              <h3>Certificate Course in Data Analytics</h3>
+              <p>Infosys Foundation</p>
+            </div>
+            <span class="yr">2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:6px">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <span class="sec-label" style="color:#8fbcff">Contact</span>
+        <h2>Let's build something together</h2>
+        <p>I'm open to Remote, Chennai and Bengaluru roles in software development, full-stack engineering, QA automation and data analysis. The fastest way to reach me is email.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:nivesudir2005@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <small>Email</small>
+            <b>nivesudir2005@gmail.com</b>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/nivetha-j-1849a9315" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+            <small>LinkedIn</small>
+            <b>linkedin.com/in/nivetha-j-1849a9315</b>
+          </a>
+          <a class="contact-card" href="https://github.com/Nivetha0404" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <small>GitHub</small>
+            <b>github.com/Nivetha0404</b>
+          </a>
+        </div>
+        <div class="copy-row">
+          <button class="copy-btn" id="copyEmail" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy my email
+          </button>
+          <span id="copyMsg" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© <span id="year">2026</span> Nivetha J · Software Developer · Kumbakonam, Tamil Nadu</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/Nivetha0404" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/nivetha-j-1849a9315" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile menu */
+  var burger = document.getElementById("burger");
+  var links = document.getElementById("navLinks");
+  burger.addEventListener("click", function(){
+    var open = links.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  links.addEventListener("click", function(e){
+    if (e.target.closest("a")) {
+      links.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "Open menu");
+    }
+  });
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Active nav highlighting */
+  var navAnchors = {};
+  links.querySelectorAll("a[href^='#']").forEach(function(a){
+    navAnchors[a.getAttribute("href").slice(1)] = a;
+  });
+  var sections = ["about","skills","experience","projects","education","certifications","contact"]
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          Object.keys(navAnchors).forEach(function(k){ navAnchors[k].classList.remove("active"); });
+          var a = navAnchors[en.target.id];
+          if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* Copy email */
+  var btn = document.getElementById("copyEmail");
+  var msg = document.getElementById("copyMsg");
+  var email = "nivesudir2005@gmail.com";
+  btn.addEventListener("click", function(){
+    function done(ok){
+      msg.textContent = ok ? "Email copied — nivesudir2005@gmail.com" : "Copy didn't work here — the address is nivesudir2005@gmail.com";
+      window.setTimeout(function(){ msg.textContent = ""; }, 4500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
